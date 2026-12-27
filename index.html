@@ -7,109 +7,114 @@
 <title>Hanan Learning App</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#e0f7fa,#fce4ec);
-text-align:center;
-color:#263238;
-}
-header{
-background:#673ab7;
-color:white;
-padding:28px 12px;
-border-radius:0 0 30px 30px;
-}
-header h1{margin:0;font-size:30px}
-header p{margin-bottom:0}
-main{padding:20px}
-h2{color:#4527a0}
-.cards{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:15px;
-max-width:500px;
-margin:20px auto;
-}
-.card{
-background:white;
-padding:25px 10px;
-border-radius:20px;
-box-shadow:0 4px 12px #0002;
-font-size:20px;
-font-weight:bold;
-cursor:pointer;
-border:2px solid #eee;
-}
-.card:active{transform:scale(.96)}
-.icon{font-size:38px;display:block;margin-bottom:10px}
-button{
-background:#ff9800;
-color:white;
-border:0;
-padding:14px 25px;
-border-radius:25px;
-font-size:18px;
-margin:8px;
-}
-#lesson{
-background:white;
-padding:25px;
-border-radius:20px;
-max-width:500px;
-margin:20px auto;
-display:none;
-}
-footer{padding:20px;color:#555}
+body{margin:0;font-family:Arial,sans-serif;text-align:center;background:linear-gradient(135deg,#e0f7fa,#fce4ec);color:#333}
+header{background:#673ab7;color:white;padding:22px 10px}
+h1{margin:5px;font-size:27px}
+main{padding:18px;max-width:650px;margin:auto}
+.card{background:white;border-radius:18px;padding:22px;margin:13px 0;box-shadow:0 3px 10px #0002}
+button{border:0;border-radius:13px;padding:14px 18px;margin:7px;background:#673ab7;color:white;font-size:18px;cursor:pointer}
+button:active{transform:scale(.97)}
+.lesson{display:none}
+.big{font-size:65px;color:#e91e63;margin:20px}
+#result{font-size:23px;color:#388e3c}
 </style>
 </head>
 <body>
 <header>
-<h1>🌟 Hanan Learning App 🌟</h1>
-<p>በመጫወት እንማር!</p>
+<h1>🌸 Hanan Learning App 🌸</h1>
+<p>በደስታ እንማር!</p>
 </header>
 <main>
-<h2>እንኳን ወደ ትምህርታችን በደህና መጡ!</h2>
-<p>የክፍል ደረጃህን ምረጥ</p>
-<div class="cards">
-<div class="card" onclick="openLesson('KG1')"><span class="icon">🧸</span>KG 1</div>
-<div class="card" onclick="openLesson('KG2')"><span class="icon">🎨</span>KG 2</div>
-<div class="card" onclick="openLesson('KG3')"><span class="icon">📚</span>KG 3</div>
-<div class="card" onclick="openLesson('Games')"><span class="icon">🎮</span>ጨዋታ</div>
+<div id="home">
+<div class="card">
+<h2>📚 የትምህርት ክፍሎች</h2>
+<button onclick="openLesson('kg1')">KG 1</button>
+<button onclick="openLesson('kg2')">KG 2</button>
+<button onclick="openLesson('kg3')">KG 3</button>
+<button onclick="openLesson('games')">🎮 ጨዋታ</button>
 </div>
-<div id="lesson">
-<h2 id="lessonTitle"></h2>
-<p id="lessonText"></p>
-<button onclick="showLetter()">ፊደል እንማር</button>
-<button onclick="showNumber()">ቁጥር እንማር</button>
-<button onclick="closeLesson()">ተመለስ</button>
-</div>
+<div class="card">
 <h2>🌍 ቋንቋ ምረጥ</h2>
-<div class="cards">
-<div class="card" onclick="setLanguage('አማርኛ')">🇪🇹 አማርኛ</div>
-<div class="card" onclick="setLanguage('English')">🇬🇧 English</div>
-<div class="card" onclick="setLanguage('العربية')">🇸🇦 العربية</div>
+<button onclick="alert('አማርኛ')">አማርኛ</button>
+<button onclick="alert('English')">English</button>
+<button onclick="alert('العربية')">العربية</button>
 </div>
-<p id="message">መልካም ትምህርት!</p>
+</div>
+
+<div id="kg1" class="lesson">
+<div class="card">
+<h2>🌟 KG1 ትምህርት</h2>
+<button onclick="letters()">🔤 ፊደላት</button>
+<button onclick="numbers()">🔢 ቁጥሮች</button>
+<button onclick="colors()">🎨 ቀለማት</button>
+<button onclick="quiz()">🧠 ፈተና</button>
+<div class="big" id="display">እንኳን ደህና መጣህ!</div>
+<div id="result"></div>
+<button onclick="speak()">🔊 አንብብልኝ</button>
+</div>
+<button onclick="goHome()">⬅ ተመለስ</button>
+</div>
+
+<div id="kg2" class="lesson">
+<div class="card"><h2>KG2</h2><p>በቅርቡ ይጨመራል!</p></div>
+<button onclick="goHome()">⬅ ተመለስ</button>
+</div>
+
+<div id="kg3" class="lesson">
+<div class="card"><h2>KG3</h2><p>በቅርቡ ይጨመራል!</p></div>
+<button onclick="goHome()">⬅ ተመለስ</button>
+</div>
+
+<div id="games" class="lesson">
+<div class="card"><h2>🎮 የልጆች ጨዋታ</h2><p>በቅርቡ ይጨመራል!</p></div>
+<button onclick="goHome()">⬅ ተመለስ</button>
+</div>
 </main>
-<footer>❤️ Hanan Learning App © 2026</footer>
+
 <script>
-function openLesson(name){
-document.getElementById('lesson').style.display='block';
-document.getElementById('lessonTitle').innerText=name;
-document.getElementById('lessonText').innerText='እንኳን ደህና መጣህ! እንማር!';
+let currentText="";
+let score=Number(localStorage.getItem("hananScore")||0);
+
+function openLesson(id){
+document.getElementById("home").style.display="none";
+document.querySelectorAll(".lesson").forEach(x=>x.style.display="none");
+document.getElementById(id).style.display="block";
 }
-function showLetter(){
-document.getElementById('lessonText').innerText='አ  በ  ተ  ቸ  ኀ  🌟';
+function goHome(){
+document.querySelectorAll(".lesson").forEach(x=>x.style.display="none");
+document.getElementById("home").style.display="block";
 }
-function showNumber(){
-document.getElementById('lessonText').innerText='1  2  3  4  5  6  7  8  9  10';
+function show(text){
+currentText=text;
+document.getElementById("display").innerText=text;
+document.getElementById("result").innerText="";
 }
-function closeLesson(){
-document.getElementById('lesson').style.display='none';
+function letters(){
+show("ሀ ሁ ሂ ሃ ሄ ህ ሆ\nለ ሉ ሊ ላ ሌ ል ሎ\nመ ሙ ሚ ማ ሜ ም ሞ");
 }
-function setLanguage(lang){
-document.getElementById('message').innerText='ቋንቋ: '+lang;
+function numbers(){
+show("1  2  3  4  5\n6  7  8  9  10");
+}
+function colors(){
+show("🔴 ቀይ\n🟡 ቢጫ\n🟢 አረንጓዴ\n🔵 ሰማያዊ");
+}
+function speak(){
+if(!currentText){currentText="እንኳን ደህና መጣህ";}
+if("speechSynthesis" in window){
+let u=new SpeechSynthesisUtterance(currentText);
+u.lang="am-ET";
+speechSynthesis.speak(u);
+}else{alert("የድምፅ አገልግሎት አይደገፍም");}
+}
+function quiz(){
+let answer=prompt("2 + 2 = ?");
+if(answer==="4"){
+score++;
+localStorage.setItem("hananScore",score);
+document.getElementById("result").innerText="🎉 ትክክል! ነጥብህ: "+score;
+}else{
+document.getElementById("result").innerText="እንደገና ሞክር! 😊";
+}
 }
 </script>
 </body>
