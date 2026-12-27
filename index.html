@@ -1,18 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanan Learning App</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f7ff;
+ color:#24324a;
+ text-align:center;
+}
+header{
+ background:linear-gradient(135deg,#4935b5,#168bd5);
+ color:white;
+ padding:30px 15px;
+ border-radius:0 0 28px 28px;
+}
+header h1{font-size:30px;margin:5px}
+header p{margin:8px}
+.container{padding:18px;max-width:650px;margin:auto}
+h2{color:#4935b5}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+.card{
+ background:white;
+ padding:22px 10px;
+ border-radius:18px;
+ box-shadow:0 3px 12px #00000012;
+ font-size:18px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.card span{display:block;font-size:38px;margin-bottom:10px}
+.card:active{transform:scale(.96)}
+button{
+ background:#4935b5;
+ color:white;
+ border:0;
+ padding:13px 22px;
+ border-radius:12px;
+ font-size:17px;
+ margin:8px;
+ cursor:pointer;
+}
+#lesson{
+ background:white;
+ padding:25px;
+ border-radius:20px;
+ margin-top:20px;
+ display:none;
+}
+#lessonText{font-size:32px;color:#168bd5}
+footer{padding:25px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌸 Hanan Learning App 🌸</h1>
+<p>እንማር፣ እንጫወት፣ እናድግ!</p>
+<p>Welcome to Our Learning World</p>
+</header>
+
+<div class="container">
+<h2>የትምህርት ክፍሎች</h2>
+
+<div class="grid">
+<div class="card" onclick="showLesson('አማርኛ','ሀ ለ ሐ መ ሠ ረ ሰ')">
+<span>📚</span>አማርኛ
+</div>
+
+<div class="card" onclick="showLesson('English','A B C D E F G')">
+<span>🔤</span>English
+</div>
+
+<div class="card" onclick="showLesson('العربية','أ ب ت ث ج ح خ')">
+<span>🌙</span>العربية
+</div>
+
+<div class="card" onclick="showLesson('ቁጥሮች','1 2 3 4 5 6 7 8 9 10')">
+<span>🔢</span>ቁጥሮች
+</div>
+
+<div class="card" onclick="showLesson('ቀለማት','🔴 🔵 🟢 🟡 🟣')">
+<span>🎨</span>ቀለማት
+</div>
+
+<div class="card" onclick="showLesson('እንስሳት','🐄 🐑 🐈 🐕 🐪')">
+<span>🐾</span>እንስሳት
+</div>
+</div>
+
+<div id="lesson">
+<h2 id="lessonTitle"></h2>
+<p id="lessonText"></p>
+<button onclick="speakLesson()">🔊 አዳምጥ</button>
+<button onclick="closeLesson()">ተመለስ</button>
+</div>
+</div>
+
+<footer>
+Hanan Learning App ❤️
+</footer>
+
+<script>
+let current={title:""};
+function showLesson(title,content){
+current.title=title;
+document.getElementById("lessonTitle").textContent=title;
+document.getElementById("lessonText").textContent=content;
+document.getElementById("lesson").style.display="block";
+}
+function closeLesson(){
+document.getElementById("lesson").style.display="none";
+if("speechSynthesis" in window)speechSynthesis.cancel();
+}
 function speakLesson(){
 let text=document.getElementById("lessonText").textContent;
-
 if("speechSynthesis" in window){
 let speech=new SpeechSynthesisUtterance(text);
-
-speech.lang=current && current.title==="አማርኛ"
-?"am-ET":"en-US";
-
+speech.lang=current.title==="አማርኛ"?"am-ET":
+current.title==="العربية"?"ar-SA":"en-US";
 speech.rate=0.85;
-speech.pitch=1;
-
 speechSynthesis.cancel();
 speechSynthesis.speak(speech);
 }else{
 alert("የድምፅ ንባብ አይደገፍም።");
 }
 }
+</script>
+</body>
+</html>
