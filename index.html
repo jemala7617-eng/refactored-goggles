@@ -8,132 +8,108 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f0f7ff;
- color:#24324a;
- text-align:center;
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#e0f7fa,#fce4ec);
+text-align:center;
+color:#263238;
 }
 header{
- background:linear-gradient(135deg,#4935b5,#168bd5);
- color:white;
- padding:30px 15px;
- border-radius:0 0 28px 28px;
+background:#673ab7;
+color:white;
+padding:28px 12px;
+border-radius:0 0 30px 30px;
 }
-header h1{font-size:30px;margin:5px}
-header p{margin:8px}
-.container{padding:18px;max-width:650px;margin:auto}
-h2{color:#4935b5}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:14px;
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+main{padding:20px}
+h2{color:#4527a0}
+.cards{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+max-width:500px;
+margin:20px auto;
 }
 .card{
- background:white;
- padding:22px 10px;
- border-radius:18px;
- box-shadow:0 3px 12px #00000012;
- font-size:18px;
- font-weight:bold;
- cursor:pointer;
+background:white;
+padding:25px 10px;
+border-radius:20px;
+box-shadow:0 4px 12px #0002;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+border:2px solid #eee;
 }
-.card span{display:block;font-size:38px;margin-bottom:10px}
 .card:active{transform:scale(.96)}
+.icon{font-size:38px;display:block;margin-bottom:10px}
 button{
- background:#4935b5;
- color:white;
- border:0;
- padding:13px 22px;
- border-radius:12px;
- font-size:17px;
- margin:8px;
- cursor:pointer;
+background:#ff9800;
+color:white;
+border:0;
+padding:14px 25px;
+border-radius:25px;
+font-size:18px;
+margin:8px;
 }
 #lesson{
- background:white;
- padding:25px;
- border-radius:20px;
- margin-top:20px;
- display:none;
+background:white;
+padding:25px;
+border-radius:20px;
+max-width:500px;
+margin:20px auto;
+display:none;
 }
-#lessonText{font-size:32px;color:#168bd5}
-footer{padding:25px;color:#777}
+footer{padding:20px;color:#555}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🌸 Hanan Learning App 🌸</h1>
-<p>እንማር፣ እንጫወት፣ እናድግ!</p>
-<p>Welcome to Our Learning World</p>
+<h1>🌟 Hanan Learning App 🌟</h1>
+<p>በመጫወት እንማር!</p>
 </header>
-
-<div class="container">
-<h2>የትምህርት ክፍሎች</h2>
-
-<div class="grid">
-<div class="card" onclick="showLesson('አማርኛ','ሀ ለ ሐ መ ሠ ረ ሰ')">
-<span>📚</span>አማርኛ
+<main>
+<h2>እንኳን ወደ ትምህርታችን በደህና መጡ!</h2>
+<p>የክፍል ደረጃህን ምረጥ</p>
+<div class="cards">
+<div class="card" onclick="openLesson('KG1')"><span class="icon">🧸</span>KG 1</div>
+<div class="card" onclick="openLesson('KG2')"><span class="icon">🎨</span>KG 2</div>
+<div class="card" onclick="openLesson('KG3')"><span class="icon">📚</span>KG 3</div>
+<div class="card" onclick="openLesson('Games')"><span class="icon">🎮</span>ጨዋታ</div>
 </div>
-
-<div class="card" onclick="showLesson('English','A B C D E F G')">
-<span>🔤</span>English
-</div>
-
-<div class="card" onclick="showLesson('العربية','أ ب ت ث ج ح خ')">
-<span>🌙</span>العربية
-</div>
-
-<div class="card" onclick="showLesson('ቁጥሮች','1 2 3 4 5 6 7 8 9 10')">
-<span>🔢</span>ቁጥሮች
-</div>
-
-<div class="card" onclick="showLesson('ቀለማት','🔴 🔵 🟢 🟡 🟣')">
-<span>🎨</span>ቀለማት
-</div>
-
-<div class="card" onclick="showLesson('እንስሳት','🐄 🐑 🐈 🐕 🐪')">
-<span>🐾</span>እንስሳት
-</div>
-</div>
-
 <div id="lesson">
 <h2 id="lessonTitle"></h2>
 <p id="lessonText"></p>
-<button onclick="speakLesson()">🔊 አዳምጥ</button>
+<button onclick="showLetter()">ፊደል እንማር</button>
+<button onclick="showNumber()">ቁጥር እንማር</button>
 <button onclick="closeLesson()">ተመለስ</button>
 </div>
+<h2>🌍 ቋንቋ ምረጥ</h2>
+<div class="cards">
+<div class="card" onclick="setLanguage('አማርኛ')">🇪🇹 አማርኛ</div>
+<div class="card" onclick="setLanguage('English')">🇬🇧 English</div>
+<div class="card" onclick="setLanguage('العربية')">🇸🇦 العربية</div>
 </div>
-
-<footer>
-Hanan Learning App ❤️
-</footer>
-
+<p id="message">መልካም ትምህርት!</p>
+</main>
+<footer>❤️ Hanan Learning App © 2026</footer>
 <script>
-let current={title:""};
-function showLesson(title,content){
-current.title=title;
-document.getElementById("lessonTitle").textContent=title;
-document.getElementById("lessonText").textContent=content;
-document.getElementById("lesson").style.display="block";
+function openLesson(name){
+document.getElementById('lesson').style.display='block';
+document.getElementById('lessonTitle').innerText=name;
+document.getElementById('lessonText').innerText='እንኳን ደህና መጣህ! እንማር!';
+}
+function showLetter(){
+document.getElementById('lessonText').innerText='አ  በ  ተ  ቸ  ኀ  🌟';
+}
+function showNumber(){
+document.getElementById('lessonText').innerText='1  2  3  4  5  6  7  8  9  10';
 }
 function closeLesson(){
-document.getElementById("lesson").style.display="none";
-if("speechSynthesis" in window)speechSynthesis.cancel();
+document.getElementById('lesson').style.display='none';
 }
-function speakLesson(){
-let text=document.getElementById("lessonText").textContent;
-if("speechSynthesis" in window){
-let speech=new SpeechSynthesisUtterance(text);
-speech.lang=current.title==="አማርኛ"?"am-ET":
-current.title==="العربية"?"ar-SA":"en-US";
-speech.rate=0.85;
-speechSynthesis.cancel();
-speechSynthesis.speak(speech);
-}else{
-alert("የድምፅ ንባብ አይደገፍም።");
-}
+function setLanguage(lang){
+document.getElementById('message').innerText='ቋንቋ: '+lang;
 }
 </script>
 </body>
