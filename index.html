@@ -1,0 +1,18 @@
+function speakLesson(){
+let text=document.getElementById("lessonText").textContent;
+
+if("speechSynthesis" in window){
+let speech=new SpeechSynthesisUtterance(text);
+
+speech.lang=current && current.title==="አማርኛ"
+?"am-ET":"en-US";
+
+speech.rate=0.85;
+speech.pitch=1;
+
+speechSynthesis.cancel();
+speechSynthesis.speak(speech);
+}else{
+alert("የድምፅ ንባብ አይደገፍም።");
+}
+}
