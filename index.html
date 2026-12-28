@@ -3,175 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6845ad">
 <title>Hanan Learning App</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- text-align:center;
- color:#263238;
- background:linear-gradient(135deg,#e0f7fa,#fce4ec);
-}
-header{
- background:#6a1b9a;
- color:white;
- padding:22px 10px;
-}
-header h1{margin:0}
-main{max-width:850px;margin:auto;padding:12px}
-.card{
- background:white;
- padding:18px;
- margin:12px 0;
- border-radius:18px;
- box-shadow:0 3px 12px #0001;
-}
-button,select{
- border:0;
- border-radius:12px;
- padding:12px 16px;
- margin:5px;
- font-size:16px;
-}
-button{
- background:#7e57c2;
- color:white;
- cursor:pointer;
-}
-nav{display:flex;flex-wrap:wrap;justify-content:center}
-.item{
- display:inline-block;
- background:#f3e5f5;
- border-radius:14px;
- padding:15px;
- margin:7px;
- min-width:85px;
- font-size:24px;
-}
-.item button{display:block;margin:8px auto}
-#lesson{min-height:180px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#263044;background:linear-gradient(135deg,#eefaff,#fff0f6);text-align:center}
+header{background:linear-gradient(120deg,#56359b,#9366d6);color:white;padding:22px 12px}header h1{margin:0 0 8px}
+main{max-width:900px;margin:auto;padding:12px}.card{background:white;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 15px #0001}
+h2{color:#56359b;font-size:21px}button,select{font:inherit;border:0;border-radius:12px;padding:11px 14px;margin:5px}
+button{background:#6845ad;color:white;cursor:pointer}button.secondary{background:#eee8f8;color:#493477}
+.students,.nav,.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.students button{flex:1 1 120px;background:#eee8f8;color:#493477}.students button.active{background:#6845ad;color:white}
+.nav button{flex:1 1 130px;min-height:48px}#lesson{min-height:210px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px}
+.tile{background:#f5efff;border-radius:14px;padding:12px;font-size:25px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow-wrap:anywhere}
+.tile button{padding:7px 12px;margin:0}.dot{width:42px;height:42px;border-radius:50%;border:1px solid #ddd}
+.answer{display:block;width:100%;background:#eee8f8;color:#493477}.progress{height:13px;background:#eee;border-radius:20px;overflow:hidden}.bar{height:100%;background:#5baf83;width:0}
+ul{text-align:left;line-height:1.8}.note{font-size:13px;color:#756b80}footer{padding:15px;color:#756b80;font-size:13px}
 </style>
 </head>
 <body>
-<header>
-<h1>🌸 Hanan Learning App 🌸</h1>
-<p>በፍቅር እንማር፣ በደስታ እናድግ!</p>
-</header>
+<header><h1>🌸 Hanan Learning App 🌸</h1><p>በፍቅር እንማር፣ በደስታ እናድግ!</p></header>
 <main>
-<section class="card">
-<h2>🌍 ቋንቋ ምረጥ</h2>
-<select id="language" onchange="changeLanguage()">
-<option value="am">አማርኛ</option>
-<option value="en">English</option>
-<option value="ar">العربية</option>
-</select>
-</section>
-<nav>
-<button onclick="showLesson('letters')">🔤 ፊደላት</button>
-<button onclick="showLesson('numbers')">🔢 ቁጥሮች</button>
-<button onclick="showLesson('colors')">🎨 ቀለማት</button>
-<button onclick="showLesson('words')">📚 ቃላት</button>
-<button onclick="showLesson('quiz')">⭐ ጥያቄ</button>
-</nav>
-<section class="card" id="lesson">
-<h2>እንኳን ወደ Hanan Learning App በደህና መጡ!</h2>
-<p>የምትፈልጉትን ትምህርት ይምረጡ።</p>
-</section>
-<section class="card">
-<button onclick="stopSpeaking()">⏹ ድምፅ አቁም</button>
-</section>
-</main>
-<footer>© Hanan Learning App</footer>
-<script>const data = {
-am:{
- letters:["ሀ","ለ","ሐ","መ","ሠ","ረ","ሰ","ሸ","ቀ","በ","ተ","ነ","አ"],
- numbers:["አንድ","ሁለት","ሶስት","አራት","አምስት","ስድስት","ሰባት","ስምንት","ዘጠኝ","አስር"],
- colors:["ቀይ","ሰማያዊ","አረንጓዴ","ቢጫ","ጥቁር","ነጭ"],
- words:["እናት","አባት","ቤት","መጽሐፍ","ትምህርት"]
-},
-en:{
- letters:["A","B","C","D","E","F","G","H","I","J"],
- numbers:["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"],
- colors:["Red","Blue","Green","Yellow","Black","White"],
- words:["Mother","Father","House","Book","School"]
-},
-ar:{
- letters:["أ","ب","ت","ث","ج","ح","خ","د","ذ","ر"],
- numbers:["واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة"],
- colors:["أحمر","أزرق","أخضر","أصفر","أسود","أبيض"],
- words:["أم","أب","بيت","كتاب","مدرسة"]
-}
-};
-
-function changeLanguage(){
- const lang=document.getElementById("language").value;
- document.documentElement.lang=lang;
-}
-
-function speak(text){
- if(!("speechSynthesis" in window)){
-  alert("የድምፅ ንባብ አይደገፍም");
-  return;
- }
- speechSynthesis.cancel();
- const lang=document.getElementById("language").value;
- const voice=new SpeechSynthesisUtterance(text);
- voice.lang=lang==="am"?"am-ET":lang==="ar"?"ar-SA":"en-US";
- voice.rate=0.8;
- speechSynthesis.speak(voice);
-}
-
-function stopSpeaking(){
- if("speechSynthesis" in window){
-  speechSynthesis.cancel();
- }
-}
-
-function showLesson(type){
- const lang=document.getElementById("language").value;
- const names={
-  letters:{am:"ፊደላት",en:"Letters",ar:"الحروف"},
-  numbers:{am:"ቁጥሮች",en:"Numbers",ar:"الأرقام"},
-  colors:{am:"ቀለማት",en:"Colors",ar:"الألوان"},
-  words:{am:"ቃላት",en:"Words",ar:"الكلمات"}
- };
- if(type==="quiz"){
-  showQuiz();
-  return;
- }
- let html="<h2>"+names[type][lang]+"</h2>";
- data[lang][type].forEach(item=>{
-  html+='<div class="item">'+item+
-  '<button onclick="speak(\''+item+'\')">🔊</button></div>';
- });
- document.getElementById("lesson").innerHTML=html;
-}function showQuiz(){
- const lang=document.getElementById("language").value;
- const questions={
-  am:{q:"የመጀመሪያው ፊደል የትኛው ነው?",a:["ሀ","ለ","መ"],correct:"ሀ"},
-  en:{q:"Which is the first letter?",a:["A","B","C"],correct:"A"},
-  ar:{q:"ما هو أول حرف؟",a:["أ","ب","ت"],correct:"أ"}
- };
- const q=questions[lang];
- let html="<h2>⭐ Quiz</h2><h3>"+q.q+"</h3>";
- q.a.forEach(answer=>{
-  html+='<button onclick="checkAnswer(\''+answer+'\',\''+q.correct+'\')">'+answer+'</button>';
- });
- html+='<p id="result"></p>';
- document.getElementById("lesson").innerHTML=html;
-}
-
-function checkAnswer(answer,correct){
- const result=document.getElementById("result");
- if(answer===correct){
-  result.innerHTML="🎉 በጣም ጥሩ! ትክክል ነው!";
-  result.style.color="green";
- }else{
-  result.innerHTML="እንደገና ሞክር!";
-  result.style.color="red";
- }
-}
+<section class="card"><h2>👧👦 ተማሪ ምረጥ</h2><div class="students"><button id="s0" class="active" onclick="setStudent(0)">🌷 ሀብለ</button><button id="s1" onclick="setStudent(1)">🚀 አህመድ</button></div>
+<p>🌍 ቋንቋ ምረጥ</p><select id="language" onchange="home()"><option value="am">አማርኛ</option><option value="en">English</option><option value="ar">العربية</option></select></section>
+<section class="card"><h2>📚 ትምህርቶች</h2><div class="nav">
+<button onclick="lesson('letters')">🔤 ፊደላት</button><button onclick="lesson('numbers')">🔢 ቁጥሮች</button><button onclick="lesson('colors')">🎨 ቀለማት</button><button onclick="lesson('words')">📖 ቃላት</button><button onclick="lesson('math')">➕ ሂሳብ</button><button onclick="lesson('science')">🌱 ሳይንስ</button><button onclick="quiz()">⭐ ጥያቄ</button></div></section>
+<section class="card" id="lesson"><h2>🎉 እንኳን ወደ Hanan Learning App በደህና መጡ!</h2><p>ተማሪ ምረጡና ትምህርት ይጀምሩ።</p><p class="note">🔊 በድምፅ ለማዳመጥ የድምፅ ቁልፉን ይጫኑ።</p></section>
+<section class="card"><h2>📈 የትምህርት እድገት</h2><p id="score">0 ትክክለኛ መልሶች</p><div class="progress"><div class="bar" id="bar"></div></div></section>
+<section class="card"><h2>🕘 የትምህርት ታሪክ</h2><ul id="history"><li>ገና ትምህርት አልተጀመረም።</li></ul><button class="secondary" onclick="clearHistory()">ታሪክ አጽዳ</button></section>
+<section class="card tools"><button onclick="stopVoice()">⏹ ድምፅ አቁም</button><button class="secondary" onclick="home()">🏠 መነሻ</button></section>
+<p class="note">የድምፅ ንባብ በስልክዎ የተጫኑ የቋንቋ ድምፆች ላይ ይመረኮዛል።</p>
+</main><footer>© Hanan Learning App ❤️</footer>
+<script>
+const D={
+am:{letters:["ሀ","ለ","ሐ","መ","ሠ","ረ","ሰ","ሸ","ቀ","በ","ተ","ነ","አ"],numbers:["አንድ","ሁለት","ሶስት","አራት","አምስት","ስድስት","ሰባት","ስምንት","ዘጠኝ","አስር"],colors:[["ቀይ","#ef4444"],["ሰማያዊ","#2686df"],["አረንጓዴ","#22a06b"],["ቢጫ","#f5cf35"],["ጥቁር","#222"],["ነጭ","#fff"]],words:["እናት","አባት","ቤት","መጽሐፍ","ትምህርት"],math:["1 + 1 = 2","2 + 1 = 3","3 + 1 = 4","2 + 2 = 4"],science:["ፀሐይ ብርሃን ትሰጣለች","ውሃ ለሕይወት ያስፈልጋል","ዕፅዋት ያድጋሉ"]},
+en:{letters:["A","B","C","D","E","F","G","H","I","J"],numbers:["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"],colors:[["Red","#ef4444"],["Blue","#2686df"],["Green","#22a06b"],["Yellow","#f5cf35"],["Black","#222"],["White","#fff"]],words:["Mother","Father","House","Book","School"],math:["1 + 1 = 2","2 + 1 = 3","3 + 1 = 4","2 + 2 = 4"],science:["The sun gives us light","Water is important for life","Plants grow"]},
+ar:{letters:["أ","ب","ت","ث","ج","ح","خ","د","ذ","ر"],numbers:["واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة"],colors:[["أحمر","#ef4444"],["أزرق","#2686df"],["أخضر","#22a06b"],["أصفر","#f5cf35"],["أسود","#222"],["أبيض","#fff"]],words:["أم","أب","بيت","كتاب","مدرسة"],math:["1 + 1 = 2","2 + 1 = 3","3 + 1 = 4","2 + 2 = 4"],science:["الشمس تعطينا الضوء","الماء مهم للحياة","النباتات تنمو"]}};
+const names={letters:"ፊደላት",numbers:"ቁጥሮች",colors:"ቀለማት",words:"ቃላት",math:"ሂሳብ",science:"ሳይንስ"};
+const qs={am:[["የመጀመሪያው ፊደል የትኛው ነው?",["ሀ","ለ","መ"],"ሀ"],["1 + 1 ስንት ነው?",["1","2","3"],"2"],["ሰማዩ ምን ቀለም ነው?",["ቀይ","ሰማያዊ","ጥቁር"],"ሰማያዊ"]],en:[["Which is the first letter?",["A","B","C"],"A"],["What is 1 + 1?",["1","2","3"],"2"]],ar:[["ما هو أول حرف؟",["أ","ب","ت"],"أ"],["كم يساوي 1 + 1؟",["1","2","3"],"2"]]};
+let student=0,quizAnswer="";
+let scores=[0,0],hist=[[],[]];
+try{scores=JSON.parse(localStorage.getItem("hananScores"))||scores;hist=JSON.parse(localStorage.getItem("hananHistory"))||hist}catch(e){}
+function save(){try{localStorage.setItem("hananScores",JSON.stringify(scores));localStorage.setItem("hananHistory",JSON.stringify(hist))}catch(e){}}
+function setStudent(n){student=n;document.getElementById("s0").classList.toggle("active",n===0);document.getElementById("s1").classList.toggle("active",n===1);home();update()}
+function L(){return document.getElementById("language").value}
+function stopVoice(){if("speechSynthesis"in window)speechSynthesis.cancel()}
+function speak(t){if(!("speechSynthesis"in window)){alert("የድምፅ ንባብ አይደገፍም");return}stopVoice();let u=new SpeechSynthesisUtterance(t);u.lang=L()==="am"?"am-ET":L()==="ar"?"ar-SA":"en-US";u.rate=.8;speechSynthesis.speak(u)}
+function addHistory(t){hist[student].unshift(new Date().toLocaleString()+" — "+t);hist[student]=hist[student].slice(0,10);save();drawHistory()}
+function drawHistory(){document.getElementById("history").innerHTML=hist[student].length?hist[student].map(x=>"<li>"+x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))+"</li>").join(""):"<li>ገና ትምህርት አልተጀመረም።</li>"}
+function update(){document.getElementById("score").textContent=scores[student]+" ትክክለኛ መልሶች";document.getElementById("bar").style.width=Math.min(100,scores[student]*10)+"%";drawHistory()}
+function home(){stopVoice();document.getElementById("lesson").innerHTML="<h2>🎉 እንኳን ወደ Hanan Learning App በደህና መጡ!</h2><p>"+(student===0?"ሀብለ":"አህመድ")+"፣ የሚፈልጉትን ትምህርት ይምረጡ።</p><p class='note'>በ🔊 ምልክቱ ድምፅ ያዳምጡ።</p>";update()}
+function lesson(type){stopVoice();let a=D[L()][type],out="<h2>"+names[type]+"</h2><div class='tiles'>";a.forEach(x=>{if(type==="colors")out+="<div class='tile'><span class='dot' style='background:"+x[1]+"'></span>"+x[0]+"<button onclick='speak("+JSON.stringify(x[0])+")'>🔊</button></div>";else out+="<div class='tile'>"+x+"<button onclick='speak("+JSON.stringify(x)+")'>🔊</button></div>"});document.getElementById("lesson").innerHTML=out+"</div>";addHistory(names[type]+" ተማረ")}
+function quiz(){stopVoice();let q=qs[L()][Math.floor(Math.random()*qs[L()].length)];quizAnswer=q[2];let out="<h2>⭐ ጥያቄ</h2><h3>"+q[0]+"</h3>";q[1].forEach(a=>out+="<button class='answer' onclick='check("+JSON.stringify(a)+")'>"+a+"</button>");out+="<p id='feedback'></p><button class='secondary' onclick='quiz()'>🔄 ሌላ ጥያቄ</button>";document.getElementById("lesson").innerHTML=out;addHistory("ጥያቄ ተለማመደ")}
+function check(a){let f=document.getElementById("feedback");if(a===quizAnswer){f.textContent="🎉 በጣም ጥሩ! ትክክል ነው!";f.style.color="green";scores[student]++;save();update()}else{f.textContent="እንደገና ሞክር!";f.style.color="crimson"}}
+function clearHistory(){if(confirm("የዚህን ተማሪ ታሪክ ማጥፋት ይፈልጋሉ?")){hist[student]=[];save();drawHistory()}}
+update();
 </script>
-</body>
-</html>
+</body></html>
