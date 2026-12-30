@@ -1,4 +1,122 @@
-function showVideos(){
-  document.getElementById("videoPanel").style.display="block";
-    
-    
+<!doctype html>
+
+<html lang="am">  
+<head>  
+<meta charset="utf-8">  
+<meta name="viewport" content="width=device-width,initial-scale=1">  
+<title>Hanan Learning App</title>  
+<style>  
+:root{--purple:#5947c8;--light:#f3f0ff;--ink:#25213a}  
+*{box-sizing:border-box}  
+body{margin:0;font-family:Arial,"Noto Sans Ethiopic",sans-serif;background:#f7f7fb;color:var(--ink)}  
+header{background:var(--purple);color:white;padding:22px 16px;text-align:center}  
+main{max-width:760px;margin:auto;padding:14px}  
+.panel{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #17133a12}  
+h1{font-size:23px;margin:0 0 7px}h2{font-size:19px;margin:0 0 12px}  
+label{display:block;font-weight:bold;margin:9px 0 5px}  
+input,select,button{font:inherit;border-radius:10px;padding:11px;border:1px solid #d8d4e8}  
+input,select{width:100%;background:white}  
+button{background:var(--purple);color:white;border:0;margin:5px 4px 5px 0;cursor:pointer}  
+button.secondary{background:var(--light);color:var(--purple)}  
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}  
+.lesson{background:var(--light);color:var(--ink);min-height:65px;font-weight:bold}  
+.big{font-size:36px;text-align:center;padding:15px}  
+.small{font-size:13px;color:#625d72}  
+#message{min-height:24px;font-weight:bold}  
+footer{text-align:center;color:#777;font-size:12px;padding:18px}  
+</style>  
+</head>  
+<body>  
+<header>  
+<h1>🌸 Hanan Learning App 🌸</h1>  
+<div id="subtitle">ከሀናን ጋር እንማር!</div>  
+</header>  
+<main>  
+<section class="panel">  
+<h2 id="profileTitle">የተማሪ መረጃ</h2>  
+<label id="nameLabel" for="studentName">የተማሪ ስም</label>  
+<input id="studentName" placeholder="ስም ያስገቡ">  
+<label id="langLabel" for="language">ቋንቋ ይምረጡ</label>  
+<select id="language" onchange="changeLanguage()">  
+<option value="am">አማርኛ</option><option value="en">English</option><option value="om">Afaan Oromoo</option>  
+</select>  
+<button onclick="saveProfile()" id="saveBtn">ስም አስቀምጥ</button>  
+<p class="small" id="profileNote">ማንኛውም ተማሪ የራሱን ስም ማስገባት ይችላል።</p>  
+</section>  
+<section class="panel">  
+<h2 id="lessonTitle">ትምህርቶች</h2>  
+<div class="grid">  
+<button class="lesson" onclick="showLesson('letters')" id="lettersBtn">ፊደላት</button>  
+<button class="lesson" onclick="showLesson('numbers')" id="numbersBtn">ቁጥሮች</button>  
+<button class="lesson" onclick="showLesson('colors')" id="colorsBtn">ቀለማት</button>  
+<button class="lesson" onclick="showLesson('words')" id="wordsBtn">ቃላት</button>  
+<button class="lesson" onclick="showLesson('math')" id="mathBtn">ሂሳብ</button>  
+</div>  
+</section>  
+<section class="panel" id="learningPanel">  
+<h2 id="topic">አንድ ትምህርት ይምረጡ</h2>  
+<div class="big" id="lessonItem">🌟</div>  
+<p id="lessonText">በላይ ካሉት ትምህርቶች አንዱን ይጫኑ።</p>  
+<button onclick="speakItem()" id="speakBtn">🔊 አንብብ</button>  
+<button class="secondary" onclick="nextItem()" id="nextBtn">ቀጣይ</button>  
+<button class="secondary" onclick="markDone()" id="doneBtn">ተማርኩ</button>  
+<p id="message"></p>  
+</section>  
+<section class="panel">  
+<h2 id="progressTitle">የትምህርት እድገት</h2>  
+<p><strong id="scoreLabel">የተማሩት:</strong> <span id="score">0</span></p>  
+<button class="secondary" onclick="resetProgress()" id="resetBtn">እድገት አጽዳ</button>  
+<p class="small" id="storageNote">መረጃው በዚህ ስልክ/አሳሽ ይቀመጣል። የCloud sync ግንኙነት ገና አልተጨመረም።</p>  
+</section>  
+</main>  
+<footer>Hanan Learning App · KG1</footer>  
+<script>  
+const data={  
+am:{  
+letters:{title:"የአማርኛ ፊደላት",items:[["ሀ","ሀ ለ ሐ መ"],["ለ","ለ ሰ ረ ሸ"],["መ","መ በ ተ ነ"],["ሰ","ሰ ቀ በ ተ"]]},  
+numbers:{title:"ቁጥሮች",items:[["1","አንድ"],["2","ሁለት"],["3","ሶስት"],["4","አራት"],["5","አምስት"]]},  
+colors:{title:"ቀለማት",items:[["🔴","ቀይ"],["🔵","ሰማያዊ"],["🟢","አረንጓዴ"],["🟡","ቢጫ"]]},  
+words:{title:"ቃላት",items:[["እናት","እናት"],["አባት","አባት"],["ቤት","ቤት"],["መጽሐፍ","መጽሐፍ"]]},  
+math:{title:"ቀላል ሂሳብ",items:[["1 + 1","ሁለት"],["2 + 1","ሶስት"],["3 + 1","አራት"]]}  
+},  
+en:{  
+letters:{title:"English letters",items:[["A","A for Apple"],["B","B for Ball"],["C","C for Cat"],["D","D for Dog"]]},  
+numbers:{title:"Numbers",items:[["1","One"],["2","Two"],["3","Three"],["4","Four"],["5","Five"]]},  
+colors:{title:"Colors",items:[["🔴","Red"],["🔵","Blue"],["🟢","Green"],["🟡","Yellow"]]},  
+words:{title:"Words",items:[["Mother","Mother"],["Father","Father"],["House","House"],["Book","Book"]]},  
+math:{title:"Easy maths",items:[["1 + 1","Two"],["2 + 1","Three"],["3 + 1","Four"]]}  
+},  
+om:{  
+letters:{title:"Qubee Afaan Oromoo",items:[["A","A"],["B","B"],["C","C"],["D","D"]]},  
+numbers:{title:"Lakkoofsa",items:[["1","Tokko"],["2","Lama"],["3","Sadii"],["4","Afur"],["5","Shan"]]},  
+colors:{title:"Halluuwwan",items:[["🔴","Diimaa"],["🔵","Cuquliisa"],["🟢","Magariisa"],["🟡","Keelloo"]]},  
+words:{title:"Jechoota",items:[["Haadha","Haadha"],["Abbaa","Abbaa"],["Mana","Mana"],["Kitaaba","Kitaaba"]]},  
+math:{title:"Herrega salphaa",items:[["1 + 1","Lama"],["2 + 1","Sadii"],["3 + 1","Afur"]]}  
+}  
+};  
+const labels={  
+am:{profile:"የተማሪ መረጃ",name:"የተማሪ ስም",language:"ቋንቋ ይምረጡ",save:"ስም አስቀምጥ",lessons:"ትምህርቶች",letters:"ፊደላት",numbers:"ቁጥሮች",colors:"ቀለማት",words:"ቃላት",math:"ሂሳብ",choose:"አንድ ትምህርት ይምረጡ",intro:"በላይ ካሉት ትምህርቶች አንዱን ይጫኑ።",speak:"🔊 አንብብ",next:"ቀጣይ",done:"ተማርኩ",progress:"የትምህርት እድገት",score:"የተማሩት:",reset:"እድገት አጽዳ",saved:"ስም ተቀምጧል!",complete:"ጥሩ ስራ! ተመዝግቧል።"},  
+en:{profile:"Student profile",name:"Student name",language:"Choose language",save:"Save name",lessons:"Lessons",letters:"Letters",numbers:"Numbers",colors:"Colors",words:"Words",math:"Math",choose:"Choose a lesson",intro:"Tap one of the lessons above.",speak:"🔊 Read aloud",next:"Next",done:"I learned it",progress:"Learning progress",score:"Completed:",reset:"Reset progress",saved:"Name saved!",complete:"Great work! Saved."},  
+om:{profile:"Odeeffannoo barataa",name:"Maqaa barataa",language:"Afaan filadhu",save:"Maqaa olkaa'i",lessons:"Barnoota",letters:"Qubee",numbers:"Lakkoofsa",colors:"Halluu",words:"Jechoota",math:"Herrega",choose:"Barnoota filadhu",intro:"Barnoota keessaa tokko tuqi.",speak:"🔊 Dubbisi",next:"Itti aanu",done:"Baradheera",progress:"Guddina barnootaa",score:"Xumurame:",reset:"Guddina haqi",saved:"Maqaan olkaa'ameera!",complete:"Baay'ee gaarii! Olkaa'ameera."}  
+};  
+let current="letters",index=0,completed=Number(localStorage.getItem("hananScore")||0);  
+function lang(){return document.getElementById("language").value}  
+function changeLanguage(){  
+let l=labels[lang()];  
+const map={profileTitle:"profile",nameLabel:"name",langLabel:"language",saveBtn:"save",lessonTitle:"lessons",lettersBtn:"letters",numbersBtn:"numbers",colorsBtn:"colors",wordsBtn:"words",mathBtn:"math",speakBtn:"speak",nextBtn:"next",doneBtn:"done",progressTitle:"progress",scoreLabel:"score",resetBtn:"reset"};  
+Object.keys(map).forEach(id=>document.getElementById(id).textContent=l[map[id]]);  
+document.getElementById("topic").textContent=l.choose;document.getElementById("lessonText").textContent=l.intro;  
+if(data[lang()][current])render();  
+}  
+function saveProfile(){let n=document.getElementById("studentName").value.trim();if(!n)return;localStorage.setItem("hananStudent",n);document.getElementById("message").textContent=labels[lang()].saved}  
+function showLesson(key){current=key;index=0;render()}  
+function render(){let d=data[lang()][current],it=d.items[index];document.getElementById("topic").textContent=d.title;document.getElementById("lessonItem").textContent=it[0];document.getElementById("lessonText").textContent=it[1];document.getElementById("message").textContent=""}  
+function nextItem(){let items=data[lang()][current].items;index=(index+1)%items.length;render()}  
+function speakItem(){let text=data[lang()][current].items[index].join(" ");if("speechSynthesis"in window){let u=new SpeechSynthesisUtterance(text);u.lang=lang()==="am"?"am-ET":lang()==="om"?"om-ET":"en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}}  
+function markDone(){completed++;localStorage.setItem("hananScore",completed);document.getElementById("score").textContent=completed;document.getElementById("message").textContent=labels[lang()].complete}  
+function resetProgress(){if(confirm("Reset learning progress?")){completed=0;localStorage.setItem("hananScore","0");document.getElementById("score").textContent="0"}}  
+document.getElementById("studentName").value=localStorage.getItem("hananStudent")||"";  
+document.getElementById("score").textContent=completed;changeLanguage();  
+</script>  
+</body>  
+</html>
