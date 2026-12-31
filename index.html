@@ -1,122 +1,816 @@
 <!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hanan Learning App - KG1</title>
+<style>
+  :root {
+    --purple: #5947c8;
+    --purple-dark: #4334a3;
+    --light: #f3f0ff;
+    --accent: #ff9f1c;
+    --green: #2ec4b6;
+    --red: #e71d36;
+    --ink: #25213a;
+    --muted: #625d72;
+    --bg: #f4f2fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans Ethiopic", "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding-bottom: 30px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--purple), #7b61ff);
+    color: white;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(89, 71, 200, 0.25);
+  }
+  header h1 { font-size: 26px; margin: 0 0 6px; }
+  #subtitle { font-size: 15px; opacity: 0.95; }
+  main { max-width: 780px; margin: auto; padding: 14px; }
+  .panel {
+    background: white;
+    border-radius: 20px;
+    padding: 18px;
+    margin: 14px 0;
+    box-shadow: 0 4px 15px rgba(23, 19, 58, 0.08);
+  }
+  h2 { font-size: 20px; margin: 0 0 12px; color: var(--purple-dark); }
+  label { display: block; font-weight: bold; margin: 10px 0 6px; font-size: 14px; }
+  input, select, button {
+    font: inherit;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid #d8d4e8;
+  }
+  input, select { width: 100%; background: white; font-size: 16px; }
+  button {
+    background: var(--purple);
+    color: white;
+    border: 0;
+    margin: 6px 4px 6px 0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.1s ease, background 0.2s ease;
+  }
+  button:active { transform: scale(0.96); }
+  button:hover { background: var(--purple-dark); }
+  button.secondary { background: var(--light); color: var(--purple-dark); }
+  button.secondary:hover { background: #e5deff; }
+  button.success { background: var(--green); color: white; }
+  button.success:hover { background: #22a89c; }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+  }
+  .lesson {
+    background: var(--light);
+    color: var(--ink);
+    min-height: 76px;
+    font-weight: bold;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 2px solid transparent;
+  }
+  .lesson.active {
+    border-color: var(--purple);
+    background: #e9e3ff;
+    color: var(--purple-dark);
+  }
+  .lesson .icon { font-size: 24px; }
+  .card-box {
+    background: #faf9ff;
+    border: 2px dashed #d6cdfa;
+    border-radius: 16px;
+    padding: 20px 14px;
+    text-align: center;
+    margin: 12px 0;
+  }
+  .big {
+    font-size: 56px;
+    font-weight: bold;
+    color: var(--purple);
+    margin: 6px 0;
+    line-height: 1.2;
+  }
+  .item-text {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 8px 0;
+    color: var(--ink);
+  }
+  .counter {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .btn-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .quiz-opt {
+    background: var(--light);
+    color: var(--ink);
+    font-size: 19px;
+    padding: 16px;
+    border: 2px solid #dcd4fc;
+  }
+  .quiz-opt.correct { background: var(--green); color: white; border-color: var(--green); }
+  .quiz-opt.wrong { background: var(--red); color: white; border-color: var(--red); }
+  .progress-wrap {
+    background: #ebe7fb;
+    border-radius: 99px;
+    height: 16px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .progress-bar {
+    background: linear-gradient(90deg, var(--accent), #ffbf69);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 16px;
+  }
+  .badge {
+    background: #fff3d6;
+    color: #9e6300;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-weight: bold;
+    font-size: 15px;
+  }
+  .small { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  #message {
+    min-height: 26px;
+    font-weight: bold;
+    text-align: center;
+    color: var(--purple-dark);
+    margin: 10px 0 0;
+    font-size: 16px;
+  }
+  footer { text-align: center; color: #777; font-size: 13px; padding: 18px; }
+</style>
+</head>
+<body>
 
-<html lang="am">  
-<head>  
-<meta charset="utf-8">  
-<meta name="viewport" content="width=device-width,initial-scale=1">  
-<title>Hanan Learning App</title>  
-<style>  
-:root{--purple:#5947c8;--light:#f3f0ff;--ink:#25213a}  
-*{box-sizing:border-box}  
-body{margin:0;font-family:Arial,"Noto Sans Ethiopic",sans-serif;background:#f7f7fb;color:var(--ink)}  
-header{background:var(--purple);color:white;padding:22px 16px;text-align:center}  
-main{max-width:760px;margin:auto;padding:14px}  
-.panel{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #17133a12}  
-h1{font-size:23px;margin:0 0 7px}h2{font-size:19px;margin:0 0 12px}  
-label{display:block;font-weight:bold;margin:9px 0 5px}  
-input,select,button{font:inherit;border-radius:10px;padding:11px;border:1px solid #d8d4e8}  
-input,select{width:100%;background:white}  
-button{background:var(--purple);color:white;border:0;margin:5px 4px 5px 0;cursor:pointer}  
-button.secondary{background:var(--light);color:var(--purple)}  
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}  
-.lesson{background:var(--light);color:var(--ink);min-height:65px;font-weight:bold}  
-.big{font-size:36px;text-align:center;padding:15px}  
-.small{font-size:13px;color:#625d72}  
-#message{min-height:24px;font-weight:bold}  
-footer{text-align:center;color:#777;font-size:12px;padding:18px}  
-</style>  
-</head>  
-<body>  
-<header>  
-<h1>🌸 Hanan Learning App 🌸</h1>  
-<div id="subtitle">ከሀናን ጋር እንማር!</div>  
-</header>  
-<main>  
-<section class="panel">  
-<h2 id="profileTitle">የተማሪ መረጃ</h2>  
-<label id="nameLabel" for="studentName">የተማሪ ስም</label>  
-<input id="studentName" placeholder="ስም ያስገቡ">  
-<label id="langLabel" for="language">ቋንቋ ይምረጡ</label>  
-<select id="language" onchange="changeLanguage()">  
-<option value="am">አማርኛ</option><option value="en">English</option><option value="om">Afaan Oromoo</option>  
-</select>  
-<button onclick="saveProfile()" id="saveBtn">ስም አስቀምጥ</button>  
-<p class="small" id="profileNote">ማንኛውም ተማሪ የራሱን ስም ማስገባት ይችላል።</p>  
-</section>  
-<section class="panel">  
-<h2 id="lessonTitle">ትምህርቶች</h2>  
-<div class="grid">  
-<button class="lesson" onclick="showLesson('letters')" id="lettersBtn">ፊደላት</button>  
-<button class="lesson" onclick="showLesson('numbers')" id="numbersBtn">ቁጥሮች</button>  
-<button class="lesson" onclick="showLesson('colors')" id="colorsBtn">ቀለማት</button>  
-<button class="lesson" onclick="showLesson('words')" id="wordsBtn">ቃላት</button>  
-<button class="lesson" onclick="showLesson('math')" id="mathBtn">ሂሳብ</button>  
-</div>  
-</section>  
-<section class="panel" id="learningPanel">  
-<h2 id="topic">አንድ ትምህርት ይምረጡ</h2>  
-<div class="big" id="lessonItem">🌟</div>  
-<p id="lessonText">በላይ ካሉት ትምህርቶች አንዱን ይጫኑ።</p>  
-<button onclick="speakItem()" id="speakBtn">🔊 አንብብ</button>  
-<button class="secondary" onclick="nextItem()" id="nextBtn">ቀጣይ</button>  
-<button class="secondary" onclick="markDone()" id="doneBtn">ተማርኩ</button>  
-<p id="message"></p>  
-</section>  
-<section class="panel">  
-<h2 id="progressTitle">የትምህርት እድገት</h2>  
-<p><strong id="scoreLabel">የተማሩት:</strong> <span id="score">0</span></p>  
-<button class="secondary" onclick="resetProgress()" id="resetBtn">እድገት አጽዳ</button>  
-<p class="small" id="storageNote">መረጃው በዚህ ስልክ/አሳሽ ይቀመጣል። የCloud sync ግንኙነት ገና አልተጨመረም።</p>  
-</section>  
-</main>  
-<footer>Hanan Learning App · KG1</footer>  
-<script>  
-const data={  
-am:{  
-letters:{title:"የአማርኛ ፊደላት",items:[["ሀ","ሀ ለ ሐ መ"],["ለ","ለ ሰ ረ ሸ"],["መ","መ በ ተ ነ"],["ሰ","ሰ ቀ በ ተ"]]},  
-numbers:{title:"ቁጥሮች",items:[["1","አንድ"],["2","ሁለት"],["3","ሶስት"],["4","አራት"],["5","አምስት"]]},  
-colors:{title:"ቀለማት",items:[["🔴","ቀይ"],["🔵","ሰማያዊ"],["🟢","አረንጓዴ"],["🟡","ቢጫ"]]},  
-words:{title:"ቃላት",items:[["እናት","እናት"],["አባት","አባት"],["ቤት","ቤት"],["መጽሐፍ","መጽሐፍ"]]},  
-math:{title:"ቀላል ሂሳብ",items:[["1 + 1","ሁለት"],["2 + 1","ሶስት"],["3 + 1","አራት"]]}  
-},  
-en:{  
-letters:{title:"English letters",items:[["A","A for Apple"],["B","B for Ball"],["C","C for Cat"],["D","D for Dog"]]},  
-numbers:{title:"Numbers",items:[["1","One"],["2","Two"],["3","Three"],["4","Four"],["5","Five"]]},  
-colors:{title:"Colors",items:[["🔴","Red"],["🔵","Blue"],["🟢","Green"],["🟡","Yellow"]]},  
-words:{title:"Words",items:[["Mother","Mother"],["Father","Father"],["House","House"],["Book","Book"]]},  
-math:{title:"Easy maths",items:[["1 + 1","Two"],["2 + 1","Three"],["3 + 1","Four"]]}  
-},  
-om:{  
-letters:{title:"Qubee Afaan Oromoo",items:[["A","A"],["B","B"],["C","C"],["D","D"]]},  
-numbers:{title:"Lakkoofsa",items:[["1","Tokko"],["2","Lama"],["3","Sadii"],["4","Afur"],["5","Shan"]]},  
-colors:{title:"Halluuwwan",items:[["🔴","Diimaa"],["🔵","Cuquliisa"],["🟢","Magariisa"],["🟡","Keelloo"]]},  
-words:{title:"Jechoota",items:[["Haadha","Haadha"],["Abbaa","Abbaa"],["Mana","Mana"],["Kitaaba","Kitaaba"]]},  
-math:{title:"Herrega salphaa",items:[["1 + 1","Lama"],["2 + 1","Sadii"],["3 + 1","Afur"]]}  
-}  
-};  
-const labels={  
-am:{profile:"የተማሪ መረጃ",name:"የተማሪ ስም",language:"ቋንቋ ይምረጡ",save:"ስም አስቀምጥ",lessons:"ትምህርቶች",letters:"ፊደላት",numbers:"ቁጥሮች",colors:"ቀለማት",words:"ቃላት",math:"ሂሳብ",choose:"አንድ ትምህርት ይምረጡ",intro:"በላይ ካሉት ትምህርቶች አንዱን ይጫኑ።",speak:"🔊 አንብብ",next:"ቀጣይ",done:"ተማርኩ",progress:"የትምህርት እድገት",score:"የተማሩት:",reset:"እድገት አጽዳ",saved:"ስም ተቀምጧል!",complete:"ጥሩ ስራ! ተመዝግቧል።"},  
-en:{profile:"Student profile",name:"Student name",language:"Choose language",save:"Save name",lessons:"Lessons",letters:"Letters",numbers:"Numbers",colors:"Colors",words:"Words",math:"Math",choose:"Choose a lesson",intro:"Tap one of the lessons above.",speak:"🔊 Read aloud",next:"Next",done:"I learned it",progress:"Learning progress",score:"Completed:",reset:"Reset progress",saved:"Name saved!",complete:"Great work! Saved."},  
-om:{profile:"Odeeffannoo barataa",name:"Maqaa barataa",language:"Afaan filadhu",save:"Maqaa olkaa'i",lessons:"Barnoota",letters:"Qubee",numbers:"Lakkoofsa",colors:"Halluu",words:"Jechoota",math:"Herrega",choose:"Barnoota filadhu",intro:"Barnoota keessaa tokko tuqi.",speak:"🔊 Dubbisi",next:"Itti aanu",done:"Baradheera",progress:"Guddina barnootaa",score:"Xumurame:",reset:"Guddina haqi",saved:"Maqaan olkaa'ameera!",complete:"Baay'ee gaarii! Olkaa'ameera."}  
-};  
-let current="letters",index=0,completed=Number(localStorage.getItem("hananScore")||0);  
-function lang(){return document.getElementById("language").value}  
-function changeLanguage(){  
-let l=labels[lang()];  
-const map={profileTitle:"profile",nameLabel:"name",langLabel:"language",saveBtn:"save",lessonTitle:"lessons",lettersBtn:"letters",numbersBtn:"numbers",colorsBtn:"colors",wordsBtn:"words",mathBtn:"math",speakBtn:"speak",nextBtn:"next",doneBtn:"done",progressTitle:"progress",scoreLabel:"score",resetBtn:"reset"};  
-Object.keys(map).forEach(id=>document.getElementById(id).textContent=l[map[id]]);  
-document.getElementById("topic").textContent=l.choose;document.getElementById("lessonText").textContent=l.intro;  
-if(data[lang()][current])render();  
-}  
-function saveProfile(){let n=document.getElementById("studentName").value.trim();if(!n)return;localStorage.setItem("hananStudent",n);document.getElementById("message").textContent=labels[lang()].saved}  
-function showLesson(key){current=key;index=0;render()}  
-function render(){let d=data[lang()][current],it=d.items[index];document.getElementById("topic").textContent=d.title;document.getElementById("lessonItem").textContent=it[0];document.getElementById("lessonText").textContent=it[1];document.getElementById("message").textContent=""}  
-function nextItem(){let items=data[lang()][current].items;index=(index+1)%items.length;render()}  
-function speakItem(){let text=data[lang()][current].items[index].join(" ");if("speechSynthesis"in window){let u=new SpeechSynthesisUtterance(text);u.lang=lang()==="am"?"am-ET":lang()==="om"?"om-ET":"en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}}  
-function markDone(){completed++;localStorage.setItem("hananScore",completed);document.getElementById("score").textContent=completed;document.getElementById("message").textContent=labels[lang()].complete}  
-function resetProgress(){if(confirm("Reset learning progress?")){completed=0;localStorage.setItem("hananScore","0");document.getElementById("score").textContent="0"}}  
-document.getElementById("studentName").value=localStorage.getItem("hananStudent")||"";  
-document.getElementById("score").textContent=completed;changeLanguage();  
-</script>  
-</body>  
+<header>
+  <h1>🌸 Hanan Learning App 🌸</h1>
+  <div id="subtitle">ከሀናን ጋር እንማር!</div>
+</header>
+
+<main>
+  <!-- የተማሪ መረጃ -->
+  <section class="panel">
+    <h2 id="profileTitle">የተማሪ መረጃ</h2>
+    <div class="row-2">
+      <div>
+        <label id="nameLabel" for="studentName">የተማሪ ስም</label>
+        <input id="studentName" placeholder="ስም ያስገቡ">
+      </div>
+      <div>
+        <label id="langLabel" for="language">ቋንቋ ይምረጡ</label>
+        <select id="language" onchange="changeLanguage()">
+          <option value="am">አማርኛ</option>
+          <option value="en">English</option>
+          <option value="om">Afaan Oromoo</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top: 8px;">
+      <button onclick="saveProfile()" id="saveBtn">ስም አስቀምጥ</button>
+      <span id="welcomeText" style="font-weight:bold; color:var(--purple); margin-left:8px;"></span>
+    </div>
+    <p class="small" id="profileNote">ማንኛውም ተማሪ የራሱን ስም ማስገባት ይችላል።</p>
+  </section>
+
+  <!-- ትምህርቶች -->
+  <section class="panel">
+    <h2 id="lessonTitle">ትምህርቶች</h2>
+    <div class="grid">
+      <button class="lesson" onclick="showLesson('letters')" id="lettersBtn">
+        <span class="icon">🔤</span><span class="txt">ፊደላት</span>
+      </button>
+      <button class="lesson" onclick="showLesson('numbers')" id="numbersBtn">
+        <span class="icon">🔢</span><span class="txt">ቁጥሮች</span>
+      </button>
+      <button class="lesson" onclick="showLesson('colors')" id="colorsBtn">
+        <span class="icon">🎨</span><span class="txt">ቀለማት</span>
+      </button>
+      <button class="lesson" onclick="showLesson('words')" id="wordsBtn">
+        <span class="icon">📖</span><span class="txt">ቃላት</span>
+      </button>
+      <button class="lesson" onclick="showLesson('math')" id="mathBtn">
+        <span class="icon">➕</span><span class="txt">ሂሳብ</span>
+      </button>
+      <button class="lesson" onclick="startQuiz()" id="quizBtn">
+        <span class="icon">🎮</span><span class="txt">ጨዋታ / ጥያቄ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- የትምህርት መድረክ -->
+  <section class="panel" id="learningPanel">
+    <h2 id="topic">አንድ ትምህርት ይምረጡ</h2>
+
+    <!-- መደበኛ ትምህርት -->
+    <div id="studyView">
+      <div class="card-box">
+        <div class="big" id="lessonItem">🌟</div>
+        <div class="item-text" id="lessonText">በላይ ካሉት ትምህርቶች አንዱን ይጫኑ።</div>
+        <div class="counter" id="itemCounter"></div>
+      </div>
+      <div class="btn-bar">
+        <button class="secondary" onclick="prevItem()" id="prevBtn">⬅️ ቀዳሚ</button>
+        <button onclick="speakItem()" id="speakBtn">🔊 አንብብ</button>
+        <button class="secondary" onclick="nextItem()" id="nextBtn">ቀጣይ ➡️</button>
+        <button class="success" onclick="markDone()" id="doneBtn">⭐ ተማርኩ</button>
+      </div>
+    </div>
+
+    <!-- የጥያቄ ጨዋታ (Quiz) -->
+    <div id="quizView" style="display:none;">
+      <div class="card-box">
+        <div id="quizQuestion" class="item-text"></div>
+        <div class="big" id="quizSymbol">❓</div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+      <div class="btn-bar">
+        <button class="secondary" onclick="startQuiz()" id="newQuizBtn">🔄 ሌላ ጥያቄ</button>
+      </div>
+    </div>
+
+    <p id="message"></p>
+  </section>
+
+  <!-- የትምህርት እድገት -->
+  <section class="panel">
+    <h2 id="progressTitle">የትምህርት እድገት</h2>
+    <div class="stats">
+      <div><strong id="scoreLabel">የተማሩት:</strong> <span id="score">0</span></div>
+      <div class="badge">⭐ <span id="starsLabel">ኮከቦች:</span> <span id="stars">0</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <button class="secondary" onclick="resetProgress()" id="resetBtn">እድገት አጽዳ</button>
+    <p class="small" id="storageNote">መረጃው በዚህ ስልክ/አሳሽ ላይ በራስ-ሰር ይቀመጣል።</p>
+  </section>
+</main>
+
+<footer>Hanan Learning App · KG1 · Updated 2026</footer>
+
+<script>
+const data = {
+  am: {
+    letters: {
+      title: "የአማርኛ ፊደላት",
+      items: [
+        ["ሀ", "ሀ ሁ ሂ ሃ ሄ ህ ሆ"],
+        ["ለ", "ለ ሉ ሊ ላ ሌ ል ሎ"],
+        ["ሐ", "ሐ ሑ ሒ ሓ ሔ ሕ ሖ"],
+        ["መ", "መ ሙ ሚ ማ ሜ ም ሞ"],
+        ["ሠ", "ሠ ሡ ሢ ሣ ሤ ሥ ሦ"],
+        ["ረ", "ረ ሩ ሪ ራ ሬ ር ሮ"],
+        ["ሰ", "ሰ ሱ ሲ ሳ ሴ ስ ሶ"],
+        ["ሸ", "ሸ ሹ ሺ ሻ ሼ ሽ ሾ"],
+        ["ቀ", "ቀ ቁ ቂ ቃ ቄ ቅ ቆ"],
+        ["በ", "በ ቡ ቢ ባ ቤ ብ ቦ"],
+        ["ተ", "ተ ቱ ቲ ታ ቴ ት ቶ"],
+        ["ነ", "ነ ኑ ኒ ና ኔ ን ኖ"]
+      ]
+    },
+    numbers: {
+      title: "ቁጥሮች (1 - 10)",
+      items: [
+        ["1", "አንድ 🍎"],
+        ["2", "ሁለት 🍎🍎"],
+        ["3", "ሶስት 🍎🍎🍎"],
+        ["4", "አራት ⭐⭐⭐⭐"],
+        ["5", "አምስት 🖐️"],
+        ["6", "ስድስት 🎈🎈🎈🎈🎈🎈"],
+        ["7", "ሰባት 🌈"],
+        ["8", "ስምንት 🐟"],
+        ["9", "ዘጠኝ 🌸"],
+        ["10", "አስር 🙌"]
+      ]
+    },
+    colors: {
+      title: "ቀለማት",
+      items: [
+        ["🔴", "ቀይ"],
+        ["🔵", "ሰማያዊ"],
+        ["🟢", "አረንጓዴ"],
+        ["🟡", "ቢጫ"],
+        ["🟠", "ብርቱካናማ"],
+        ["🟣", "ወይንጠጅ"],
+        ["⚫", "ጥቁር"],
+        ["⚪", "ነጭ"]
+      ]
+    },
+    words: {
+      title: "ቃላት",
+      items: [
+        ["👩", "እናት"],
+        ["👨", "አባት"],
+        ["🏠", "ቤት"],
+        ["📚", "መጽሐፍ"],
+        ["🐱", "ድመት"],
+        ["🐶", "ውሻ"],
+        ["☀️", "ፀሐይ"],
+        ["🌳", "ዛፍ"]
+      ]
+    },
+    math: {
+      title: "ቀላል ሂሳብ",
+      items: [
+        ["1 + 1 =", "2 (ሁለት)"],
+        ["2 + 1 =", "3 (ሶስት)"],
+        ["2 + 2 =", "4 (አራት)"],
+        ["3 + 2 =", "5 (አምስት)"],
+        ["4 - 1 =", "3 (ሶስት)"],
+        ["5 - 2 =", "3 (ሶስት)"]
+      ]
+    }
+  },
+  en: {
+    letters: {
+      title: "English Alphabet",
+      items: [
+        ["A", "A for Apple 🍎"],
+        ["B", "B for Ball ⚽"],
+        ["C", "C for Cat 🐱"],
+        ["D", "D for Dog 🐶"],
+        ["E", "E for Elephant 🐘"],
+        ["F", "F for Fish 🐟"],
+        ["G", "G for Goat 🐐"],
+        ["H", "H for House 🏠"],
+        ["I", "I for Ice cream 🍦"],
+        ["J", "J for Juice 🧃"]
+      ]
+    },
+    numbers: {
+      title: "Numbers (1 - 10)",
+      items: [
+        ["1", "One 🍎"],
+        ["2", "Two 🍎🍎"],
+        ["3", "Three 🍎🍎🍎"],
+        ["4", "Four ⭐⭐⭐⭐"],
+        ["5", "Five 🖐️"],
+        ["6", "Six"],
+        ["7", "Seven"],
+        ["8", "Eight"],
+        ["9", "Nine"],
+        ["10", "Ten 🙌"]
+      ]
+    },
+    colors: {
+      title: "Colors",
+      items: [
+        ["🔴", "Red"],
+        ["🔵", "Blue"],
+        ["🟢", "Green"],
+        ["🟡", "Yellow"],
+        ["🟠", "Orange"],
+        ["🟣", "Purple"],
+        ["⚫", "Black"],
+        ["⚪", "White"]
+      ]
+    },
+    words: {
+      title: "Words",
+      items: [
+        ["👩", "Mother"],
+        ["👨", "Father"],
+        ["🏠", "House"],
+        ["📚", "Book"],
+        ["🐱", "Cat"],
+        ["🐶", "Dog"],
+        ["☀️", "Sun"],
+        ["🌳", "Tree"]
+      ]
+    },
+    math: {
+      title: "Easy Maths",
+      items: [
+        ["1 + 1 =", "2 (Two)"],
+        ["2 + 1 =", "3 (Three)"],
+        ["2 + 2 =", "4 (Four)"],
+        ["3 + 2 =", "5 (Five)"],
+        ["4 - 1 =", "3 (Three)"],
+        ["5 - 2 =", "3 (Three)"]
+      ]
+    }
+  },
+  om: {
+    letters: {
+      title: "Qubee Afaan Oromoo",
+      items: [
+        ["A", "A - Arba 🐘"],
+        ["B", "B - Bineensa"],
+        ["C", "C - Caffee"],
+        ["D", "D - Deebii"],
+        ["E", "E - Eela"],
+        ["F", "F - Farda 🐎"],
+        ["G", "G - Gaala 🐪"],
+        ["H", "H - Hoolaa 🐑"],
+        ["I", "I - Ija 👁️"],
+        ["J", "J - Jibicha"]
+      ]
+    },
+    numbers: {
+      title: "Lakkoofsa (1 - 10)",
+      items: [
+        ["1", "Tokko 🍎"],
+        ["2", "Lama 🍎🍎"],
+        ["3", "Sadii 🍎🍎🍎"],
+        ["4", "Afur ⭐⭐⭐⭐"],
+        ["5", "Shan 🖐️"],
+        ["6", "Jaha"],
+        ["7", "Torba"],
+        ["8", "Saddeet"],
+        ["9", "Sagal"],
+        ["10", "Kudhan 🙌"]
+      ]
+    },
+    colors: {
+      title: "Halluuwwan",
+      items: [
+        ["🔴", "Diimaa"],
+        ["🔵", "Cuquliisa"],
+        ["🟢", "Magariisa"],
+        ["🟡", "Keelloo"],
+        ["🟠", "Burtukaana"],
+        ["🟣", "Dhiilgee"],
+        ["⚫", "Gurraacha"],
+        ["⚪", "Adii"]
+      ]
+    },
+    words: {
+      title: "Jechoota",
+      items: [
+        ["👩", "Haadha"],
+        ["👨", "Abbaa"],
+        ["🏠", "Mana"],
+        ["📚", "Kitaaba"],
+        ["🐱", "Adurree"],
+        ["🐶", "Saree"],
+        ["☀️", "Aduu"],
+        ["🌳", "Muka"]
+      ]
+    },
+    math: {
+      title: "Herrega Salphaa",
+      items: [
+        ["1 + 1 =", "2 (Lama)"],
+        ["2 + 1 =", "3 (Sadii)"],
+        ["2 + 2 =", "4 (Afur)"],
+        ["3 + 2 =", "5 (Shan)"],
+        ["4 - 1 =", "3 (Sadii)"],
+        ["5 - 2 =", "3 (Sadii)"]
+      ]
+    }
+  }
+};
+
+const labels = {
+  am: {
+    subtitle: "ከሀናን ጋር እንማር!",
+    profile: "የተማሪ መረጃ",
+    name: "የተማሪ ስም",
+    namePh: "ስም ያስገቡ",
+    language: "ቋንቋ ይምረጡ",
+    save: "ስም አስቀምጥ",
+    profileNote: "ማንኛውም ተማሪ የራሱን ስም ማስገባት ይችላል።",
+    welcome: "እንኳን ደህና መጣህ/ሽ፣ ",
+    lessons: "ትምህርቶች",
+    letters: "ፊደላት",
+    numbers: "ቁጥሮች",
+    colors: "ቀለማት",
+    words: "ቃላት",
+    math: "ሂሳብ",
+    quiz: "ጨዋታ / ጥያቄ",
+    choose: "አንድ ትምህርት ይምረጡ",
+    intro: "በላይ ካሉት ትምህርቶች አንዱን ይጫኑ።",
+    prev: "⬅️ ቀዳሚ",
+    speak: "🔊 አንብብ",
+    next: "ቀጣይ ➡️",
+    done: "⭐ ተማርኩ",
+    progress: "የትምህርት እድገት",
+    score: "የተማሩት:",
+    stars: "ኮከቦች:",
+    reset: "እድገት አጽዳ",
+    storageNote: "መረጃው በዚህ ስልክ/አሳሽ ላይ በራስ-ሰር ይቀመጣል።",
+    saved: "ስም ተቀምጧል! 👏",
+    complete: "ጎበዝ! +1 ኮከብ አግኝተሃል/ሻል! 🌟",
+    quizTitle: "ትክክለኛውን ምረጥ!",
+    quizPrompt: "ይህ ምንድን ነው?",
+    quizRight: "ትክክል! በጣም ጎበዝ! 🎉 (+1 ኮከብ)",
+    quizWrong: "እንደገና ሞክር/ሪ! 😊",
+    newQuiz: "🔄 ሌላ ጥያቄ",
+    resetConfirm: "የተማሪውን የትምህርት እድገት ማጽዳት ይፈልጋሉ?"
+  },
+  en: {
+    subtitle: "Let's learn with Hanan!",
+    profile: "Student Profile",
+    name: "Student Name",
+    namePh: "Enter name",
+    language: "Choose Language",
+    save: "Save Name",
+    profileNote: "Any student can enter their own name.",
+    welcome: "Welcome, ",
+    lessons: "Lessons",
+    letters: "Letters",
+    numbers: "Numbers",
+    colors: "Colors",
+    words: "Words",
+    math: "Math",
+    quiz: "Quiz Game",
+    choose: "Choose a lesson",
+    intro: "Tap one of the lessons above.",
+    prev: "⬅️ Previous",
+    speak: "🔊 Read Aloud",
+    next: "Next ➡️",
+    done: "⭐ I learned it",
+    progress: "Learning Progress",
+    score: "Completed:",
+    stars: "Stars:",
+    reset: "Reset Progress",
+    storageNote: "Progress is saved automatically on this device/browser.",
+    saved: "Name saved! 👏",
+    complete: "Awesome! You earned +1 star! 🌟",
+    quizTitle: "Pick the right answer!",
+    quizPrompt: "What is this?",
+    quizRight: "Correct! Great job! 🎉 (+1 star)",
+    quizWrong: "Try again! 😊",
+    newQuiz: "🔄 Next Question",
+    resetConfirm: "Are you sure you want to reset learning progress?"
+  },
+  om: {
+    subtitle: "Hanaan waliin haa barannu!",
+    profile: "Odeeffannoo Barataa",
+    name: "Maqaa Barataa",
+    namePh: "Maqaa galchi",
+    language: "Afaan Filadhu",
+    save: "Maqaa Olkaa'i",
+    profileNote: "Barataan kamuu maqaa isaa galchuu ni danda'a.",
+    welcome: "Baga nagaan dhufte, ",
+    lessons: "Barnoota",
+    letters: "Qubee",
+    numbers: "Lakkoofsa",
+    colors: "Halluu",
+    words: "Jechoota",
+    math: "Herrega",
+    quiz: "Tapha / Gaaffii",
+    choose: "Barnoota filadhu",
+    intro: "Barnoota armaan olii keessaa tokko tuqi.",
+    prev: "⬅️ Duraa",
+    speak: "🔊 Dubbisi",
+    next: "Itti aanu ➡️",
+    done: "⭐ Baradheera",
+    progress: "Guddina Barnootaa",
+    score: "Xumurame:",
+    stars: "Urjiiwwan:",
+    reset: "Guddina Haqi",
+    storageNote: "Odeeffannoon bilbila/browser kana irratti ofumaan olkaa'ama.",
+    saved: "Maqaan olkaa'ameera! 👏",
+    complete: "Baay'ee gaarii! Urjii +1 argatteerta! 🌟",
+    quizTitle: "Deebii sirrii filadhu!",
+    quizPrompt: "Kun maali?",
+    quizRight: "Sirrii dha! Baay'ee gaarii! 🎉 (+1 urjii)",
+    quizWrong: "Irra deebi'ii yaali! 😊",
+    newQuiz: "🔄 Gaaffii Biraa",
+    resetConfirm: "Guddina barnootaa haquu barbaaddaa?"
+  }
+};
+
+let current = "letters";
+let index = 0;
+let inQuiz = false;
+let quizAnswer = "";
+let completed = Number(localStorage.getItem("hananScore") || 0);
+let stars = Number(localStorage.getItem("hananStars") || completed);
+
+function lang() {
+  return document.getElementById("language").value;
+}
+
+function setActiveButton(id) {
+  document.querySelectorAll(".lesson").forEach(b => b.classList.remove("active"));
+  const btn = document.getElementById(id);
+  if (btn) btn.classList.add("active");
+}
+
+function changeLanguage() {
+  const l = labels[lang()];
+  document.getElementById("subtitle").textContent = l.subtitle;
+  document.getElementById("profileTitle").textContent = l.profile;
+  document.getElementById("nameLabel").textContent = l.name;
+  document.getElementById("studentName").placeholder = l.namePh;
+  document.getElementById("langLabel").textContent = l.language;
+  document.getElementById("saveBtn").textContent = l.save;
+  document.getElementById("profileNote").textContent = l.profileNote;
+  document.getElementById("lessonTitle").textContent = l.lessons;
+  document.querySelector("#lettersBtn .txt").textContent = l.letters;
+  document.querySelector("#numbersBtn .txt").textContent = l.numbers;
+  document.querySelector("#colorsBtn .txt").textContent = l.colors;
+  document.querySelector("#wordsBtn .txt").textContent = l.words;
+  document.querySelector("#mathBtn .txt").textContent = l.math;
+  document.querySelector("#quizBtn .txt").textContent = l.quiz;
+  document.getElementById("prevBtn").textContent = l.prev;
+  document.getElementById("speakBtn").textContent = l.speak;
+  document.getElementById("nextBtn").textContent = l.next;
+  document.getElementById("doneBtn").textContent = l.done;
+  document.getElementById("newQuizBtn").textContent = l.newQuiz;
+  document.getElementById("progressTitle").textContent = l.progress;
+  document.getElementById("scoreLabel").textContent = l.score;
+  document.getElementById("starsLabel").textContent = l.stars;
+  document.getElementById("resetBtn").textContent = l.reset;
+  document.getElementById("storageNote").textContent = l.storageNote;
+
+  updateWelcome();
+  if (inQuiz) {
+    startQuiz();
+  } else {
+    render();
+  }
+}
+
+function updateWelcome() {
+  const n = localStorage.getItem("hananStudent") || "";
+  document.getElementById("welcomeText").textContent = n ? labels[lang()].welcome + n + "!" : "";
+}
+
+function saveProfile() {
+  const n = document.getElementById("studentName").value.trim();
+  if (!n) return;
+  localStorage.setItem("hananStudent", n);
+  updateWelcome();
+  document.getElementById("message").textContent = labels[lang()].saved;
+}
+
+function showLesson(key) {
+  inQuiz = false;
+  current = key;
+  index = 0;
+  document.getElementById("studyView").style.display = "block";
+  document.getElementById("quizView").style.display = "none";
+  setActiveButton(key + "Btn");
+  render();
+}
+
+function render() {
+  const d = data[lang()][current];
+  if (!d) return;
+  if (index >= d.items.length) index = 0;
+  const it = d.items[index];
+  document.getElementById("topic").textContent = d.title;
+  document.getElementById("lessonItem").textContent = it[0];
+  document.getElementById("lessonText").textContent = it[1];
+  document.getElementById("itemCounter").textContent = `${index + 1} / ${d.items.length}`;
+  document.getElementById("message").textContent = "";
+}
+
+function nextItem() {
+  const items = data[lang()][current].items;
+  index = (index + 1) % items.length;
+  render();
+}
+
+function prevItem() {
+  const items = data[lang()][current].items;
+  index = (index - 1 + items.length) % items.length;
+  render();
+}
+
+function speakItem() {
+  const text = data[lang()][current].items[index].join(" ").replace(/[^\p{L}\p{N}\s+=-]/gu, "");
+  if ("speechSynthesis" in window) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang() === "am" ? "am-ET" : lang() === "om" ? "om-ET" : "en-US";
+    u.rate = 0.9;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+}
+
+function updateProgressUI() {
+  document.getElementById("score").textContent = completed;
+  document.getElementById("stars").textContent = stars;
+  const pct = Math.min(100, (completed % 20) * 5 || (completed > 0 ? 100 : 0));
+  document.getElementById("progressBar").style.width = pct + "%";
+}
+
+function addStar() {
+  completed++;
+  stars++;
+  localStorage.setItem("hananScore", completed);
+  localStorage.setItem("hananStars", stars);
+  updateProgressUI();
+}
+
+function markDone() {
+  addStar();
+  document.getElementById("message").textContent = labels[lang()].complete;
+}
+
+function startQuiz() {
+  inQuiz = true;
+  setActiveButton("quizBtn");
+  document.getElementById("studyView").style.display = "none";
+  document.getElementById("quizView").style.display = "block";
+  document.getElementById("topic").textContent = labels[lang()].quizTitle;
+  document.getElementById("message").textContent = "";
+
+  // ቀለማት፣ ቃላትና ቁጥሮች ውስጥ በዘፈቀደ ጥያቄ መፍጠር
+  const poolKeys = ["colors", "words", "numbers"];
+  const pickKey = poolKeys[Math.floor(Math.random() * poolKeys.length)];
+  const items = data[lang()][pickKey].items;
+  const target = items[Math.floor(Math.random() * items.length)];
+  quizAnswer = target[1];
+
+  document.getElementById("quizQuestion").textContent = labels[lang()].quizPrompt;
+  document.getElementById("quizSymbol").textContent = target[0];
+
+  let options = [target[1]];
+  while (options.length < 4 && options.length < items.length) {
+    const candidate = items[Math.floor(Math.random() * items.length)][1];
+    if (!options.includes(candidate)) options.push(candidate);
+  }
+  options.sort(() => Math.random() - 0.5);
+
+  const box = document.getElementById("quizOptions");
+  box.innerHTML = "";
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "quiz-opt";
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(btn, opt);
+    box.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, chosen) {
+  const allBtns = document.querySelectorAll(".quiz-opt");
+  if (chosen === quizAnswer) {
+    btn.classList.add("correct");
+    allBtns.forEach(b => b.disabled = true);
+    addStar();
+    document.getElementById("message").textContent = labels[lang()].quizRight;
+  } else {
+    btn.classList.add("wrong");
+    btn.disabled = true;
+    document.getElementById("message").textContent = labels[lang()].quizWrong;
+  }
+}
+
+function resetProgress() {
+  if (confirm(labels[lang()].resetConfirm)) {
+    completed = 0;
+    stars = 0;
+    localStorage.setItem("hananScore", "0");
+    localStorage.setItem("hananStars", "0");
+    updateProgressUI();
+  }
+}
+
+// አጀማመር
+document.getElementById("studentName").value = localStorage.getItem("hananStudent") || "";
+updateProgressUI();
+setActiveButton("lettersBtn");
+changeLanguage();
+</script>
+</body>
 </html>
